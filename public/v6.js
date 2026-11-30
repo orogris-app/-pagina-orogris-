@@ -196,7 +196,7 @@ async function v6TrackVisit(page_type,property_id=null,owner_id=null){
   if(sessionStorage.getItem(k))return;
   let visitor=sessionStorage.getItem('ogv6.session');
   if(!visitor){visitor=crypto.randomUUID();sessionStorage.setItem('ogv6.session',visitor)}
-  await v6PublicRequest('/rest/v1/og_visits',{method:'POST',headers:{Prefer:'return=minimal,resolution=ignore-duplicates'},body:JSON.stringify({owner_id,page_type,property_id,visitor_key:visitor})});
+  await v6PublicRequest('/rest/v1/og_visits',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({owner_id,page_type,property_id,visitor_key:visitor})});
   sessionStorage.setItem(k,'1');
  }catch{/* Estadísticas opcionales: nunca interrumpir catálogo */}
 }
